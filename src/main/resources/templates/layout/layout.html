@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English School Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --sidebar-bg: #1e293b;
+            --text-gray: #94a3b8;
+            --primary-gold: #fbbf24;
+            --active-bg: #334155;
+        }
+        body { font-family: 'Kantumruy Pro', 'Inter', sans-serif; background-color: #f8fafc; color: #1e293b; margin: 0; }
+        .sidebar { width: 260px; height: 100vh; position: fixed; background: var(--sidebar-bg); padding-top: 20px; overflow-y: auto; z-index: 1001; }
+        .sidebar-brand { padding: 0 20px 30px; font-weight: 700; color: white; display: flex; align-items: center; gap: 10px; font-size: 1.3rem; border-bottom: 1px solid #334155; margin-bottom: 15px; }
+        .nav-group-title { padding: 20px 25px 5px; font-size: 0.7rem; color: #64748b; text-transform: uppercase; font-weight: 800; letter-spacing: 1px; }
+        .nav-link { padding: 12px 25px; color: var(--text-gray); display: flex; align-items: center; text-decoration: none; font-size: 0.95rem; transition: 0.2s; border-left: 4px solid transparent; }
+        .nav-link i { margin-right: 15px; width: 20px; font-size: 1.1rem; text-align: center; }
+        .nav-link:hover { color: white; background: var(--active-bg); }
+        .nav-link.active { color: var(--primary-gold); background: var(--active-bg); border-left: 4px solid var(--primary-gold); font-weight: 600; }
+        .main-wrapper { margin-left: 260px; min-height: 100vh; display: flex; flex-direction: column; }
+        .top-header { padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000; }
+        .school-title-section { display: flex; align-items: center; gap: 12px; }
+        .school-icon { background: var(--primary-gold); color: #1e293b; padding: 10px; border-radius: 8px; }
+        .content-body { padding: 30px; flex-grow: 1; }
+        .avatar-circle { width: 40px; height: 40px; background: #e2e8f0; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #475569; }
+    </style>
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="sidebar-brand">
+        <i class="fa-solid fa-graduation-cap text-warning"></i>
+        <span>ENGLISH APP</span>
+    </div>
+    <div class="nav-group-title">Main Menu</div>
+    <a th:href="@{/dashboard}" class="nav-link" th:classappend="${activePage == 'dashboard' ? 'active' : ''}">
+        <i class="fa-solid fa-chart-line"></i> Dashboard
+    </a>
+    <a th:href="@{/users}" class="nav-link" th:classappend="${activePage == 'users' ? 'active' : ''}">
+        <i class="fa-solid fa-user-shield"></i> Users
+    </a>
+    <a th:href="@{/levels}" class="nav-link" th:classappend="${activePage == 'levels' ? 'active' : ''}">
+        <i class="fa-solid fa-layer-group"></i> Levels
+    </a>
+    <a th:href="@{/students}" class="nav-link" th:classappend="${activePage == 'students' ? 'active' : ''}">
+        <i class="fa-solid fa-user-graduate"></i> Students
+    </a>
+    <a th:href="@{/enrollments}" class="nav-link" th:classappend="${activePage == 'enrollments' ? 'active' : ''}">
+        <i class="fa-solid fa-address-card"></i> Enrollments
+    </a>
+    <div class="nav-group-title">Analytics</div>
+    <a th:href="@{/reports}" class="nav-link" th:classappend="${activePage == 'reports' ? 'active' : ''}">
+        <i class="fa-solid fa-file-invoice-dollar"></i> Reports
+    </a>
+    <div class="nav-group-title">Exit</div>
+    <a th:href="@{/logout}" class="nav-link text-danger">
+        <i class="fa-solid fa-power-off"></i> Logout
+    </a>
+</aside>
+
+<main class="main-wrapper">
+    <header class="top-header">
+        <div class="school-title-section">
+            <div class="school-icon"><i class="fa-solid fa-school"></i></div>
+            <div>
+                <h5 class="mb-0 fw-bold">ប្រព័ន្ធគ្រប់គ្រងសាលាភាសាអង់គ្លេស</h5>
+                <div class="small text-muted fw-bold">ENGLISH SCHOOL MANAGEMENT SYSTEM</div>
+            </div>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+            <div class="text-end">
+                <div class="small text-muted">សួស្តី, Admin</div>
+                <div class="fw-bold" th:text="${session.userName != null ? session.userName : 'Chea Linda'}">User Name</div>
+            </div>
+            <div class="avatar-circle"><i class="fa-solid fa-user"></i></div>
+        </div>
+    </header>
+
+    <div class="content-body">
+        <div th:fragment="main-content">
+        </div>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
